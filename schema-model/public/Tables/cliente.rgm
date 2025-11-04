@@ -1,0 +1,30 @@
+table "public"."cliente" {
+  owner = flyway
+  columns = (
+    column "id" {
+      type = integer
+      null = NOT NULL
+    }
+    column "nombre" {
+      type = character varying
+      null = NOT NULL
+    }
+    column "apellido" {
+      type = character varying
+    }
+  )
+}
+
+index "public"."cliente_unique" {
+  table = "public"."cliente"
+  type = btree
+  columns = <
+    {
+      definition = id
+    }
+
+  >
+  isUnique = True
+  isConstraint = true
+}
+

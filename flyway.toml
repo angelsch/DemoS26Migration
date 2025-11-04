@@ -1,0 +1,39 @@
+databaseType = "PostgreSql"
+id = "d814ea19-6389-429c-9e1b-8bb0758e0ce7"
+name = "DemoS26Migration"
+
+[flyway]
+callbackLocations = [ "filesystem:callbacks" ]
+locations = [ "filesystem:migrations" ]
+mixed = true
+outOfOrder = true
+schemaModelLocation = "schema-model"
+validateMigrationNaming = true
+baselineVersion = "001_20251104145021"
+baselineOnMigrate = true
+
+  [flyway.check]
+  majorTolerance = 0
+
+[flywayDesktop]
+developmentEnvironment = "development"
+shadowEnvironment = "shadow"
+
+[redgateCompare]
+filterFile = "filter.rgf"
+
+[redgateCompare.postgresql.options.behavior]
+detectRenames = "identical-only"
+
+[redgateCompare.postgresql.options.ignores]
+ignoreNewlinesInTextObjects = "off"
+
+[environments.target1]
+url = "jdbc:postgresql://localhost:5434/app_b"
+schemas = [ "public" ]
+displayName = "Testing database"
+
+[environments.target2]
+url = "jdbc:postgresql://localhost:5435/app_c"
+schemas = [ "public" ]
+displayName = "Production database"
